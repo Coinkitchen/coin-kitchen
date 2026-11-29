@@ -64,6 +64,25 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);max-width:70ch}
 .steps li{transition:transform .15s}
 .steps li:hover{transform:translateY(-4px) rotate(-1deg)}
 @media (prefers-reduced-motion:no-preference){.track{animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:no-preference){
+.hero h1,.hero p,.btns,.hero small{opacity:0;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1{animation-delay:.05s}.hero p{animation-delay:.18s}.btns{animation-delay:.3s}.hero small{animation-delay:.4s}
+.ticket{opacity:0;animation:up .8s cubic-bezier(.2,.8,.2,1) .25s forwards}
+.hl{background-repeat:no-repeat;background-size:0 100%;animation:mark .7s ease-out .9s forwards}
+.msg{animation:pop .35s ease-out}
+.think{animation:pulse 1s ease-in-out infinite}
+.logo svg{transition:transform .3s}.logo:hover svg{transform:rotate(-12deg) scale(1.1)}
+.chip:hover{transform:translateY(-2px)}
+.rv{opacity:0;transform:translateY(28px)}
+.rv.rv{transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.steps li.rv:nth-child(2){transition-delay:.1s}.steps li.rv:nth-child(3){transition-delay:.2s}.steps li.rv:nth-child(4){transition-delay:.3s}
+.steps li.rv.in{transition:transform .15s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.35}}
+}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:48px}.steps{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr;gap:28px}}
 @media (max-width:480px){.steps{grid-template-columns:1fr}}
 </style>
@@ -103,10 +122,10 @@ footer{padding:36px 0 56px;font-size:14px;color:var(--muted);max-width:70ch}
 <section class="how" id="how">
 <h2>From idea to launch in four steps</h2>
 <ol class="steps">
-<li><b>Tell the chef 🗣️</b><span>Describe your idea in a sentence.</span></li>
-<li><b>Get the recipe 📜</b><span>Name, ticker and a story people can repeat.</span></li>
-<li><b>Get the look 🎨</b><span>Logo and banner prompts made to match.</span></li>
-<li><b>Launch 🚀</b><span>Take the pack to pump.fun and go live.</span></li>
+<li><b>Tell the chef</b><span>Describe your idea in a sentence.</span></li>
+<li><b>Get the recipe</b><span>Name, ticker and a story people can repeat.</span></li>
+<li><b>Get the look</b><span>Logo and banner prompts made to match.</span></li>
+<li><b>Launch</b><span>Take the pack to pump.fun and go live.</span></li>
 </ol>
 </section>
 </div>
@@ -132,18 +151,24 @@ async function go(text){
 text=(text||'').trim();if(!text||busy)return;
 busy=true;btn.disabled=true;inp.value='';
 add('You',text);hist.push({role:'user',content:text});
-var out=add('Chef','Cooking\u2026');
+var out=add('Chef','Cooking\u2026');out.classList.add('think');
 try{
 var r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist})});
 var d=await r.json();
 if(!r.ok)throw new Error(d.error||'Try again.');
-out.textContent=d.text;hist.push({role:'assistant',content:d.text});
-}catch(e){hist.pop();out.textContent=e.message||'Something burned. Try again.'}
+out.classList.remove('think');out.textContent=d.text;hist.push({role:'assistant',content:d.text});
+}catch(e){hist.pop();out.classList.remove('think');out.textContent=e.message||'Something burned. Try again.'}
 busy=false;btn.disabled=false;inp.focus();
 }
 btn.addEventListener('click',function(){go(inp.value)});
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')go(inp.value)});
 Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){go(c.textContent)})});
+})();
+(function(){
+if(!window.IntersectionObserver||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.how h2,.steps li,.tgrid>div');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+Array.prototype.forEach.call(els,function(el){el.classList.add('rv');io.observe(el)});
 })();
 </script>
 </body>
