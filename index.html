@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coin Kitchen ($COOK): order a coin, we’ll cook it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F1;--panel:#FFFFFF;--ink:#14231F;--muted:#55645F;--line:#D5DBD6;--accent:#F2B01E;--on-accent:#1B1400;--pine:#14463C;--on-pine:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1A17;--panel:#16251F;--ink:#EEF2EE;--muted:#9DB0A8;--line:#27392F;--pine:#2A7D69}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;line-height:1.6}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+nav a.tw{font-weight:600;font-size:16px;text-decoration:none;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;padding:72px 0 88px}
+.hero h1{font-size:clamp(42px,6.4vw,76px)}
+.hero p{max-width:30ch;margin:24px 0 0;color:var(--muted);font-size:21px}
+.hero small{display:block;margin-top:32px;color:var(--muted);font-size:15px}
+.ticket{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:4px;box-shadow:0 18px 40px -22px rgba(20,35,31,.35)}
+.thead{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px dashed var(--line);font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+#log{height:340px;overflow-y:auto;padding:6px 20px}
+.msg{padding:14px 0;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.5}
+.msg:last-child{border-bottom:0}
+.who{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-bottom:4px}
+.txt{white-space:pre-wrap;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chip{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.row{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.row input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 14px}
+.row button{font:inherit;font-weight:600;font-size:16px;color:var(--on-pine);background:var(--pine);border:0;border-radius:4px;padding:11px 22px;cursor:pointer}
+.row button:disabled{opacity:.5;cursor:default}
+.how{padding:0 0 88px}
+.how h2,.token h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:34px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:28px;color:var(--pine);margin-bottom:6px}
+.steps b{display:block;font-size:19px;font-weight:600;margin-bottom:4px}
+.steps span{font-size:16px;color:var(--muted)}
+.token{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0}
+.tgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.token h2{margin-bottom:12px}
+.token p{margin:0;color:var(--muted);max-width:34ch}
+.ca{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.ca code{flex:1;min-width:180px;font-family:"IBM Plex Mono",monospace;font-size:14px;word-break:break-all}
+.ca button{font:inherit;font-weight:600;font-size:15px;color:var(--on-accent);background:var(--accent);border:0;border-radius:4px;padding:8px 18px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.links a{font-weight:600;font-size:16px}
+footer{padding:36px 0 56px;font-size:14px;color:var(--muted);max-width:70ch}
+.hl{background:linear-gradient(transparent 60%,var(--accent) 60%);padding:0 4px;color:inherit}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;font-weight:600;font-size:16px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;background:var(--accent);color:var(--on-accent);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.marq{overflow:hidden;background:var(--accent);color:var(--on-accent);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:72px;transform:rotate(-1deg)}
+.track{display:flex;gap:34px;width:max-content;padding:12px 0;font-weight:800;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.steps li{transition:transform .15s}
+.steps li:hover{transform:translateY(-4px) rotate(-1deg)}
+@media (prefers-reduced-motion:no-preference){.track{animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:48px}.steps{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mascot" viewBox="75 15 250 350"><g>
+<circle cx="200" cy="238" r="122" fill="#F2B01E" stroke="#1B1400" stroke-width="9"/>
+<circle cx="200" cy="238" r="96" fill="none" stroke="#C98A00" stroke-width="5"/>
+<path d="M118 205 A100 100 0 0 1 175 148" fill="none" stroke="#FFF1B8" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="162" cy="232" rx="10" ry="14" fill="#1B1400"/><ellipse cx="238" cy="232" rx="10" ry="14" fill="#1B1400"/>
+<circle cx="166" cy="226" r="3.5" fill="#fff"/><circle cx="242" cy="226" r="3.5" fill="#fff"/>
+<circle cx="132" cy="264" r="13" fill="#F26B5B" opacity=".55"/><circle cx="268" cy="264" r="13" fill="#F26B5B" opacity=".55"/>
+<path d="M166 270 Q200 306 234 270" fill="none" stroke="#1B1400" stroke-width="8" stroke-linecap="round"/>
+<g fill="#1B1400" stroke="#1B1400" stroke-width="18" stroke-linejoin="round"><circle cx="152" cy="92" r="34"/><circle cx="200" cy="72" r="42"/><circle cx="248" cy="92" r="34"/><rect x="142" y="104" width="116" height="42" rx="8"/></g>
+<g fill="#fff"><circle cx="152" cy="92" r="34"/><circle cx="200" cy="72" r="42"/><circle cx="248" cy="92" r="34"/><rect x="142" y="104" width="116" height="42" rx="8"/></g>
+<path d="M172 112 V138 M200 112 V138 M228 112 V138" stroke="#E3E8E4" stroke-width="4" stroke-linecap="round"/>
+</g></symbol></svg>
+<div class="wrap">
+<nav><a class="logo" href="#"><svg width="36" height="50" viewBox="0 0 250 350" aria-hidden="true"><use href="#mascot"/></svg>Coin Kitchen</a><a class="tw" href="https://x.com/Coin_Kitchen_" target="_blank" rel="noopener" id="tw">Follow on X</a></nav>
+<header class="hero">
+<div>
+<h1>Order a coin. We’ll <span class="hl">cook it.</span></h1>
+<p>Describe your idea. Get a name, ticker, story, logo and banner prompts, ready for pump.fun.</p>
+<div class="btns"><a class="btn" href="#chef">Try the chef</a><a class="btn ghost" href="https://x.com/Coin_Kitchen_" target="_blank" rel="noopener">Follow on X</a></div>
+<small>Free to try. No wallet needed.</small>
+</div>
+<div class="ticket" id="chef">
+<div class="thead"><span>Order #001</span><span>Kitchen open</span></div>
+<div id="log" aria-live="polite"><div class="msg"><span class="who">Chef</span><div class="txt">What are we cooking today? Give me an idea in one sentence.</div></div></div>
+<div class="chips"><button type="button" class="chip">a dog who day trades</button><button type="button" class="chip">a frog that runs a tiny bakery</button><button type="button" class="chip">a sleepy robot landlord</button></div>
+<div class="row"><input id="inp" type="text" maxlength="300" placeholder="Describe your coin idea" aria-label="Your coin idea"><button id="send" type="button">Send</button></div>
+</div>
+</header>
+</div>
+<div class="marq" aria-hidden="true"><div class="track"><span>$PAWSTREET</span><span>✦</span><span>$FROGBAKE</span><span>✦</span><span>$ROBOLORD</span><span>✦</span><span>$COOK</span><span>✦</span><span>$SPICYCAT</span><span>✦</span><span>$PIZZAPAL</span><span>✦</span><span>$PAWSTREET</span><span>✦</span><span>$FROGBAKE</span><span>✦</span><span>$ROBOLORD</span><span>✦</span><span>$COOK</span><span>✦</span><span>$SPICYCAT</span><span>✦</span><span>$PIZZAPAL</span><span>✦</span></div></div>
+<div class="wrap">
+<section class="how" id="how">
+<h2>From idea to launch in four steps</h2>
+<ol class="steps">
+<li><b>Tell the chef 🗣️</b><span>Describe your idea in a sentence.</span></li>
+<li><b>Get the recipe 📜</b><span>Name, ticker and a story people can repeat.</span></li>
+<li><b>Get the look 🎨</b><span>Logo and banner prompts made to match.</span></li>
+<li><b>Launch 🚀</b><span>Take the pack to pump.fun and go live.</span></li>
+</ol>
+</section>
+</div>
+<section class="token"><div class="wrap tgrid">
+<div><h2>$COOK</h2><p>The Coin Kitchen token. Always check the contract address before you buy.</p></div>
+<div>
+<div class="ca"><code id="ca">Contract address drops at launch</code><button id="copy" type="button">Copy</button></div>
+<div class="links"><a href="https://x.com/Coin_Kitchen_" target="_blank" rel="noopener" id="tw2">X / Twitter</a><a href="#" id="pf">pump.fun</a><a href="#" id="tg">Community</a></div>
+</div>
+</div></section>
+<div class="wrap"><footer>Not financial advice. Meme coins are volatile and can lose all of their value. Only use money you can afford to lose. Coin Kitchen is not affiliated with pump.fun.</footer></div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+var t=document.getElementById('ca').textContent,b=this;
+try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'})}catch(e){b.textContent='Select and copy'}
+setTimeout(function(){b.textContent='Copy'},1800);
+});
+(function(){
+var log=document.getElementById('log'),inp=document.getElementById('inp'),btn=document.getElementById('send');
+var hist=[],busy=false;
+function add(who,t){var d=document.createElement('div');d.className='msg';var w=document.createElement('span');w.className='who';w.textContent=who;var x=document.createElement('div');x.className='txt';x.textContent=t;d.appendChild(w);d.appendChild(x);log.appendChild(d);log.scrollTop=log.scrollHeight;return x}
+async function go(text){
+text=(text||'').trim();if(!text||busy)return;
+busy=true;btn.disabled=true;inp.value='';
+add('You',text);hist.push({role:'user',content:text});
+var out=add('Chef','Cooking\u2026');
+try{
+var r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist})});
+var d=await r.json();
+if(!r.ok)throw new Error(d.error||'Try again.');
+out.textContent=d.text;hist.push({role:'assistant',content:d.text});
+}catch(e){hist.pop();out.textContent=e.message||'Something burned. Try again.'}
+busy=false;btn.disabled=false;inp.focus();
+}
+btn.addEventListener('click',function(){go(inp.value)});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')go(inp.value)});
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){go(c.textContent)})});
+})();
+</script>
+</body>
+</html>
